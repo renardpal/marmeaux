@@ -122,10 +122,11 @@ h2, .titre { margin-bottom: 28px; }
 .bio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 28px; line-height: 1.4; }
 .bio b { font-size: 52px; font-weight: 200; line-height: 1; color: var(--lie); white-space: nowrap; }
 .champs h4 { margin: 0 0 10px; font-size: 21px; font-weight: 300; color: var(--lie); }
-.cultures { display: flex; flex-wrap: wrap; gap: 8px; }
-.cultures button { display: flex; gap: 8px; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid #8f8088; border-radius: 20px; background: #fff; color: var(--encre); font: inherit; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; }
+.cultures { display: grid; gap: 6px; max-width: 360px; }
+.cultures button { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 10px; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 14px; border: 1px solid #8f8088; border-radius: 20px; background: #fff; color: var(--encre); font: inherit; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; }
 .cultures button:hover { border-color: var(--lie); box-shadow: inset 0 0 0 1px var(--lie); }
-.cultures i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(42 32 36 / .25); }
+.cultures li:first-child button { grid-template-columns: 1fr; }
+.cultures i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(42 32 36 / .25); }
 .cultures span { color: var(--doux); white-space: nowrap; }
 .cultures [aria-pressed=true] { border-color: var(--lie); background: var(--lie); color: var(--clair); }
 .cultures [aria-pressed=true] span { color: inherit; }
