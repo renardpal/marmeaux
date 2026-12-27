@@ -39,7 +39,7 @@ a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .evitement:focus { left: 8px; top: 8px; }
 
 /* Entrée */
-.entree { position: relative; overflow: hidden; background: var(--lie); color: var(--clair); min-height: clamp(400px, 34vw, 500px); padding: 14px max(6vw, 20px); }
+.entree { position: relative; overflow: hidden; background: var(--lie); color: var(--clair); min-height: clamp(440px, min(46vw, 78vh), 680px); padding: 14px max(6vw, 20px, 50% - 620px); }
 .entree > * { position: relative; z-index: 1; }
 /* Le relief est à droite du titre, avec la commune entière. */
 .entree img { position: absolute; z-index: 0; right: -7%; bottom: 0; height: 100%; aspect-ratio: 1800 / 760; mask-image: linear-gradient(90deg, transparent, #000 32%); }
@@ -154,7 +154,7 @@ section > .large, .partie:first-child .large { border: 0; }
 .note { font-size: 16px; line-height: 1.5; color: var(--doux); margin-top: 14px; }
 
 #village p + p { margin-top: 1em; }
-.dates { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 32px; align-items: baseline; }
+.dates { margin-top: -3px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 32px; align-items: baseline; }
 .dates dt { font-size: 28px; line-height: 1.1; font-weight: 300; color: var(--lie); }
 
 footer { background: var(--lie); color: var(--clair); padding: 0 max(6vw, 20px); }
@@ -187,10 +187,10 @@ footer :focus-visible { outline-color: var(--clair); }
   .signes b { grid-column: 2; }
   .gens i { width: 13px; height: 13px; }
   nav { column-gap: 20px; }
-  .entree { min-height: 440px; }
+  .entree { min-height: min(540px, 78vh); }
   .entree h1 { font-size: 15.5vw; }
   .sms { grid-column: 1 / -1; }
-  .entree img { right: -14%; height: 170px; }
+  .entree img { right: -20%; height: 235px; }
   .page .entree img { right: -22%; height: 72%; opacity: .6; }
   .urgences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #carte text.bourg { font-size: 88px; }
