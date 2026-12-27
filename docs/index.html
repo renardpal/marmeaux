@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marmeaux, commune de l'Yonne : site de la mairie</title>
-  <meta name="description" content="Site officiel de Marmeaux, village de 78 habitants dans l'Yonne : actualités, horaires et coordonnées de la mairie, vie locale et conseils pour s'y installer.">
+  <title>Commune de Marmeaux (Yonne)</title>
+  <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires d'ouverture et coordonnées de la mairie.">
   <link rel="canonical" href="https://renardpal.github.io/marmeaux/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Marmeaux">
-  <meta property="og:title" content="Marmeaux, commune de l'Yonne : site de la mairie">
-  <meta property="og:description" content="Site officiel de Marmeaux, village de 78 habitants dans l'Yonne : actualités, horaires et coordonnées de la mairie, vie locale et conseils pour s'y installer.">
+  <meta property="og:title" content="Commune de Marmeaux (Yonne)">
+  <meta property="og:description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires d'ouverture et coordonnées de la mairie.">
   <meta property="og:url" content="https://renardpal.github.io/marmeaux/">
   <meta property="og:image" content="https://renardpal.github.io/marmeaux/apercu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3df9b621">
+  <link rel="stylesheet" href="style.css?v=293a4ad6">
   <script>
     // Le site tenait avant sur une seule page : les anciens liens mènent à la bonne.
     const PAGES = {
-      conseil: "mairie", "vivre-ici": "vivre-ici", ecole: "vivre-ici", associations: "vivre-ici",
-      "s-installer": "s-installer", pratique: "pratique", demarches: "pratique",
-      decouvrir: "decouvrir", village: "decouvrir", population: "decouvrir", champs: "decouvrir",
+      conseil: "mairie", pratique: "demarches", demarches: "demarches", "vivre-ici": "ecole-sante", ecole: "ecole-sante",
+      decouvrir: "village", village: "village", population: "village", associations: "village", champs: "village",
+      "s-installer": "se-loger",
     };
     const ancre = location.hash.slice(1);
-    if (PAGES[ancre]) location.replace(PAGES[ancre] + ".html" + (PAGES[ancre] === ancre ? "" : "#" + ancre));
+    if (PAGES[ancre]) location.replace(`${PAGES[ancre]}.html#${ancre}`);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "WebSite", "name": "Marmeaux", "alternateName": "Commune de Marmeaux", "url": "https://renardpal.github.io/marmeaux/"}
@@ -39,10 +39,10 @@
   <nav aria-label="Menu principal">
     <a href="index.html" aria-current="page">Accueil</a>
     <a href="mairie.html">Mairie</a>
-    <a href="vivre-ici.html">Vivre ici</a>
-    <a href="s-installer.html">S'installer</a>
-    <a href="pratique.html">Pratique</a>
-    <a href="decouvrir.html">Découvrir</a>
+    <a href="demarches.html">Démarches et urgences</a>
+    <a href="ecole-sante.html">École et santé</a>
+    <a href="village.html">Le village</a>
+    <a href="se-loger.html">Se loger</a>
   </nav>
   <h1>Marmeaux</h1>
   <p>Commune de l'Yonne, 78 habitants</p>
@@ -83,20 +83,8 @@
           </div>
         </dl>
         <p class="apres"><a href="mairie.html">Le conseil municipal</a></p>
-        <p><a href="pratique.html">Démarches, déchets et urgences</a></p>
+        <p><a href="demarches.html">Démarches, déchets et urgences</a></p>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="large">
-      <h2>S'installer à Marmeaux</h2>
-      <p class="intro">Le village est dans le sud-est de l'Yonne, entre Avallon et Montbard. Vous pensez à venir y vivre&nbsp;? Voici de quoi vous faire une idée.</p>
-      <ul class="demarches">
-        <li><a href="s-installer.html">S'installer</a>Les distances, les annonces et les travaux.</li>
-        <li><a href="vivre-ici.html">Vivre ici</a>Les enfants, la santé et les associations.</li>
-        <li><a href="decouvrir.html">Découvrir</a>L'histoire du village, ses habitants et ses champs.</li>
-      </ul>
     </div>
   </section>
 </main>

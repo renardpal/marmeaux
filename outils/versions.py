@@ -26,7 +26,8 @@ adresses = []
 for page in sorted(DOCS.glob("*.html")):
     texte = page.read_text(encoding="utf-8").replace(ancien_site, SITE)
     page.write_text(re.sub(r'(href|src)="([\w-]+\.(?:css|js))(?:\?v=\w+)?"', adresse, texte), encoding="utf-8")
-    adresses.append(re.search(r'<link rel="canonical" href="([^"]+)"', texte)[1])
+    if 'http-equiv="refresh"' not in texte:  # ancienne adresse, qui renvoie ailleurs
+        adresses.append(re.search(r'<link rel="canonical" href="([^"]+)"', texte)[1])
 
 (DOCS / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
