@@ -23,7 +23,7 @@
     const PAGES = {
       conseil: "mairie", pratique: "demarches", demarches: "demarches", "vivre-ici": "ecole-sante", ecole: "ecole-sante",
       decouvrir: "village", village: "village", population: "village", associations: "village", champs: "village",
-      "s-installer": "se-loger",
+      "s-installer": "s-installer",
     };
     const ancre = location.hash.slice(1);
     if (PAGES[ancre]) location.replace(`${PAGES[ancre]}.html#${ancre}`);
@@ -41,8 +41,8 @@
     <a href="mairie.html">Mairie</a>
     <a href="demarches.html">Démarches et urgences</a>
     <a href="ecole-sante.html">École et santé</a>
-    <a href="village.html">Le village</a>
-    <a href="se-loger.html">Se loger</a>
+    <a href="village.html">Portrait du village</a>
+    <a href="s-installer.html">S'installer</a>
   </nav>
   <h1>Marmeaux</h1>
   <p>Commune de l'Yonne, 78 habitants</p>
