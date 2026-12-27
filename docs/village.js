@@ -2,16 +2,16 @@
 
 // Carte des champs. Les données sont dans carte.js.
 const CULTURES = {
-  ble: ["Blé et épeautre", "#dcc48c"],
-  orge: ["Orge", "#ece1c0"],
-  cereales: ["Autres céréales", "#b39d80"],
-  colza: ["Colza", "#c9a545"],
-  tournesol: ["Tournesol", "#b9744f"],
-  luzerne: ["Luzerne et trèfle", "#86709c"],
-  pois: ["Pois et lentilles", "#7fa29c"],
-  lin: ["Lin", "#8aa6c8"],
-  prairie: ["Prairie", "#b3bf9f"],
-  autres: ["Jachère et divers", "#dcd8d4"],
+  ble: ["Blé et épeautre", "#d0912a"],
+  orge: ["Orge", "#f3dfa0"],
+  cereales: ["Autres céréales", "#845a30"],
+  colza: ["Colza", "#dfdb45"],
+  tournesol: ["Tournesol", "#cc5f2e"],
+  luzerne: ["Luzerne et trèfle", "#7c589f"],
+  pois: ["Pois et lentilles", "#2b877e"],
+  lin: ["Lin", "#5b90d2"],
+  prairie: ["Prairie", "#74a656"],
+  autres: ["Jachère et divers", "#b6a8b0"],
 };
 
 // Part des surfaces agricoles en bio ou en conversion, en %. Rien avant 2019.
@@ -28,8 +28,12 @@ function dessinerCarte() {
   const svg = $("carte");
   svg.setAttribute("viewBox", `-10 -10 ${l + 20} ${h + 20}`);
   svg.innerHTML = `
-    <path d="${CARTE.commune}" fill="#f4f2f0"/>
-    <path d="${CARTE.bois}" fill="#74817c"/>
+    <defs><pattern id="arbres" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#e6e8e4"/>
+      <g fill="none" stroke="#7d8a81" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="20" cy="20" r="3.5"/></g>
+    </pattern></defs>
+    <path d="${CARTE.commune}" fill="#f7f5f3"/>
+    <path id="bois" d="${CARTE.bois}" fill="url(#arbres)"/>
     <g id="parcelles"></g>
     <g fill="none" stroke-linejoin="round" stroke-linecap="round" pointer-events="none">
       <path d="${CARTE.eau}" stroke="#6d8fb0" stroke-width="4"/>
@@ -50,13 +54,14 @@ function appliquerChoix() {
     b.setAttribute("aria-pressed", b.dataset.g ? choix.has(b.dataset.g) : choix.size === 0));
 }
 
+const anneeChoisie = () => document.querySelector("#annees input:checked").value;
+
 function afficherAnnee() {
-  const annee = $("annee").value;
+  const annee = anneeChoisie();
   const champs = CARTE.champs[annee];
   const total = {};
   for (const [groupe, , ha] of champs) total[groupe] = (total[groupe] || 0) + ha;
 
-  $("annee-lue").textContent = annee;
   $("champ").textContent = "";
   $("bio").style.visibility = annee in BIO ? "" : "hidden";
   if (annee in BIO) {
@@ -75,13 +80,32 @@ function montrerChamp(e) {
   if (!p) return;
   document.querySelector("#parcelles .vu")?.classList.remove("vu");
   p.classList.add("vu");
-  const [groupe, code, ha, , bio] = CARTE.champs[$("annee").value][p.dataset.i];
+  const [groupe, code, ha, , bio] = CARTE.champs[anneeChoisie()][p.dataset.i];
   $("champ").textContent = `${CARTE.libelles[code] || CULTURES[groupe][0]}, ${nombre(ha, 1)} ha${bio ? ", bio" : ""}`;
+}
+
+const ANNEES = Object.keys(CARTE.champs);
+$("annees").innerHTML = ANNEES.map((an) =>
+  `<label><input type="radio" name="annee" value="${an}"${an === ANNEES.at(-1) ? " checked" : ""}><span>${an}</span></label>`).join("");
+
+// On peut cliquer sur une année, ou glisser le long de la ligne.
+function glisserAnnee(e) {
+  if (!e.buttons) return;
+  const annee = document.elementFromPoint(e.clientX, e.clientY)?.closest("#annees label")?.firstElementChild;
+  if (!annee || annee.checked) return;
+  annee.checked = true;
+  afficherAnnee();
 }
 
 dessinerCarte();
 afficherAnnee();
-$("annee").addEventListener("input", afficherAnnee);
+$("annees").addEventListener("change", afficherAnnee);
+$("annees").addEventListener("pointerdown", (e) => e.target.releasePointerCapture?.(e.pointerId));
+$("annees").addEventListener("pointermove", glisserAnnee);
+$("bois").addEventListener("pointerover", () => {
+  document.querySelector("#parcelles .vu")?.classList.remove("vu");
+  $("champ").textContent = "Forêt";
+});
 $("parcelles").addEventListener("pointerover", montrerChamp);
 $("parcelles").addEventListener("click", montrerChamp);
 $("cultures").addEventListener("click", (e) => {

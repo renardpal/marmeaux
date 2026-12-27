@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9c9f754e">
+  <link rel="stylesheet" href="style.css?v=f08ea016">
   <script>
     // Le site tenait avant sur une seule page : les anciens liens mènent à la bonne.
     const PAGES = {
@@ -111,15 +111,16 @@
     <div class="large champs">
       <div class="reglages">
         <h2>Les champs</h2>
-        <div class="annee">
-          <label for="annee">Année</label> <output id="annee-lue" for="annee">2025</output>
-          <input id="annee" type="range" min="2015" max="2025" value="2025">
-        </div>
+        <fieldset class="annees">
+          <legend>Année affichée sur la carte</legend>
+          <div id="annees"></div>
+        </fieldset>
         <p id="bio" class="bio"><b>41 %</b> <span>des surfaces agricoles de la commune étaient en bio en 2025.</span></p>
       </div>
       <div class="legende">
         <h3 id="titre-cultures">Montrer sur la carte</h3>
         <ul id="cultures" class="cultures" aria-labelledby="titre-cultures"></ul>
+        <p class="foret"><i></i>Forêt, non cultivée</p>
         <p class="note">Choisissez une ou plusieurs cultures. Touchez un champ pour savoir ce qui y pousse.</p>
       </div>
       <div>
@@ -141,6 +142,6 @@
   </div>
 </footer>
 <script src="carte.js?v=953e3aab"></script>
-<script src="village.js?v=0ba9c55d"></script>
+<script src="village.js?v=29dc252e"></script>
 </body>
 </html>
