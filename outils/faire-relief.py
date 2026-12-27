@@ -70,13 +70,16 @@ for j, lat in enumerate(lats):
         village = pts[POINTS // 2]
 
 x, y = village
-SORTIE.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {H}" preserveAspectRatio="xMidYMax slice" >
+SORTIE.write_text(f"""<svg id="fond" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {H}" preserveAspectRatio="xMidYMax slice" >
 <style>
 path {{ fill: none; stroke-linejoin: round; }}
 .fond {{ fill: #3f1a28; }}
 .loin {{ stroke: #a87f88; stroke-width: 1; opacity: .5; }}
 .ici {{ stroke: #f6ebe6; stroke-width: 1.7; }}
 .point {{ fill: #f6ebe6; }}
+/* relief.svg#fond : sans la commune, pour les autres pages que l'accueil. */
+#fond:target .ici {{ stroke: #a87f88; stroke-width: 1; opacity: .5; }}
+#fond:target .point {{ display: none; }}
 </style>
 {"".join(traits)}
 <circle class="point" cx="{x:.0f}" cy="{y:.1f}" r="4.5"/>

@@ -22,17 +22,18 @@ body {
   font: 400 18px/1.6 Spectral, Georgia, serif;
   font-variant-numeric: lining-nums;
 }
-h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
 ul { list-style: none; padding: 0; }
 b { font-weight: 500; }
 a { color: inherit; text-decoration-color: #b79aa3; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { text-decoration-color: currentColor; }
 a[href^="tel:"] { white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--lie); outline-offset: 3px; }
-/* Quatre niveaux : rubrique (h2), partie (h3), intertitre (h4), texte. */
-h2 { margin-bottom: clamp(28px, 3.6vw, 48px); font-size: clamp(46px, 5.8vw, 74px); line-height: 1.05; font-weight: 200; letter-spacing: -.02em; color: var(--lie); }
-h3 { margin-bottom: 22px; font-size: clamp(27px, 2.5vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.005em; color: var(--lie); }
-h4 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; font-weight: 500; }
+/* Sous le titre de page : partie (h2), intertitre (h3), texte. */
+h2 { margin-bottom: 22px; font-size: clamp(27px, 2.5vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.005em; color: var(--lie); }
+h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; font-weight: 500; }
+/* Sur l'accueil, les parties sont des rubriques et ont un grand titre. */
+.accueil h2 { margin-bottom: clamp(28px, 3.6vw, 48px); font-size: clamp(46px, 5.8vw, 74px); line-height: 1.05; font-weight: 200; letter-spacing: -.02em; color: var(--lie); }
 
 a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 14 14' fill='none' stroke='%236b5d62' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.5H2.5v9h9V8M8.5 1.5h4v4M12.3 1.7 6.8 7.2'/%3E%3C/svg%3E") / "nouvel onglet"; display: inline-block; margin-left: .3em; line-height: 1; }
 
@@ -46,16 +47,18 @@ a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .entree h1 { font-size: clamp(60px, 11vw, 160px); font-weight: 200; line-height: 1; letter-spacing: -.03em; margin: clamp(28px, 4vw, 56px) 0 0 -.04em; }
 .entree p { font-size: clamp(18px, 1.6vw, 22px); font-style: italic; margin-top: 8px; }
 .entree :focus-visible { outline-color: var(--clair); }
+.page .entree { min-height: clamp(250px, 26vw, 360px); }
+.page .entree h1 { font-size: clamp(44px, 7vw, 96px); letter-spacing: -.02em; }
+.page .entree img { height: 60%; }
 nav { display: flex; flex-wrap: wrap; column-gap: 28px; }
 nav a { padding: 8px 0; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-.simple { padding: 14px max(6vw, 20px); }
+nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
 
 /* Sections */
 section { padding: 0 max(6vw, 20px); }
 .large { max-width: 1240px; margin: auto; padding: clamp(48px, 5vw, 72px) 0 clamp(64px, 8vw, 112px); border-top: 2px solid var(--lie); }
 .partie .large { padding: clamp(36px, 3.6vw, 48px) 0 clamp(48px, 6vw, 80px); border-top: 1px solid var(--trait); }
-.premiere .large { border: 0; }
+.premiere .large, .page section > .large, .page .partie:first-child .large { border: 0; }
 .deux { display: grid; gap: clamp(36px, 6vw, 96px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .une { display: grid; gap: clamp(40px, 8vw, 120px); grid-template-columns: 340px minmax(0, 1fr); }
 
@@ -64,6 +67,8 @@ section { padding: 0 max(6vw, 20px); }
 .apres { margin-top: 16px; }
 
 .paires { display: grid; gap: 20px; }
+.accueil .paires { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
+.accueil .paires + .apres { margin-top: 36px; }
 .mairie dt { font-style: italic; color: var(--doux); }
 .mairie dd { overflow-wrap: anywhere; }
 .tel { font-size: 30px; font-weight: 300; line-height: 1.3; }
@@ -86,6 +91,7 @@ section { padding: 0 max(6vw, 20px); }
 .intro { max-width: 62ch; margin-bottom: 32px; }
 
 .themes > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 0 clamp(24px, 4vw, 56px); padding: 32px 0 44px; border-top: 1px solid var(--trait); }
+.themes:first-child > div:first-child { padding-top: 0; border: 0; }
 .themes > div:last-child { padding-bottom: 0; }
 
 .chiffres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 44px); margin-bottom: 48px; line-height: 1.4; }
@@ -96,7 +102,6 @@ section { padding: 0 max(6vw, 20px); }
 .urgences a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
 /* Découvrir */
-.decouvrir > .large { padding-bottom: 0; }
 .courbe { display: block; width: 100%; height: 340px; touch-action: pan-y; }
 .courbe .axe { stroke: var(--trait); }
 .courbe .trace { fill: none; stroke: var(--lie); stroke-width: 2; stroke-linejoin: round; }
@@ -118,7 +123,7 @@ section { padding: 0 max(6vw, 20px); }
 .champs { display: grid; gap: 28px 32px; grid-template-columns: 290px minmax(0, 1fr); align-items: start; }
 .reglages { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; align-items: center; }
 .champs .sources { grid-column: 1 / -1; order: 2; margin: 0; }
-.reglages h3 { grid-column: 1 / -1; }
+.reglages h2 { grid-column: 1 / -1; }
 .annee { margin: 28px 0 16px; }
 .annee label { display: inline; font-style: italic; color: var(--doux); }
 .annee output { font-size: 46px; font-weight: 300; font-style: normal; line-height: 1; margin-left: 8px; color: var(--lie); }
@@ -157,7 +162,6 @@ footer p { margin-right: auto; }
 footer :focus-visible { outline-color: var(--clair); }
 
 .texte { max-width: 66ch; margin: auto; padding: 48px 0; }
-.texte h1 { font-size: clamp(38px, 5vw, 56px); font-weight: 200; line-height: 1.1; color: var(--lie); }
 .texte h2 { margin: 1.8em 0 .4em; font-size: 28px; line-height: 1.2; font-weight: 400; letter-spacing: 0; }
 
 @media (max-width: 960px) {
