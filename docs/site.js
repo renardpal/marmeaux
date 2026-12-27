@@ -14,6 +14,10 @@ const CULTURES = {
   autres: ["Jachère et divers", "#dcd8d4"],
 };
 
+// Part des surfaces agricoles en bio ou en conversion, en %. Rien avant 2019.
+// Agence Bio de 2019 à 2024, puis registre de l'IGN (outils/faire-carte.py l'affiche).
+const BIO = { 2019: 50, 2020: 55, 2021: 55, 2022: 56, 2023: 55, 2024: 56, 2025: 41 };
+
 const $ = (id) => document.getElementById(id);
 const nombre = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
 const choix = new Set(); // cultures choisies ; vide = toutes
@@ -54,6 +58,10 @@ function afficherAnnee() {
 
   $("annee-lue").textContent = annee;
   $("champ").textContent = "";
+  $("bio").style.visibility = annee in BIO ? "" : "hidden";
+  if (annee in BIO) {
+    $("bio").innerHTML = `<b>${BIO[annee]} %</b> <span>des surfaces agricoles de la commune étaient en bio en ${annee}.</span>`;
+  }
   $("parcelles").innerHTML = champs.map(([g, , , d], i) =>
     `<path class="c" data-g="${g}" data-i="${i}" fill="${CULTURES[g][1]}" fill-rule="evenodd" d="${d}"/>`).join("");
   $("cultures").innerHTML = `<li><button type="button">Toutes les cultures</button></li>`
@@ -128,26 +136,6 @@ $("courbe").addEventListener("pointermove", survolerCourbe);
 $("courbe").addEventListener("pointerdown", survolerCourbe);
 $("courbe").addEventListener("pointerleave", () => dessinerCourbe());
 addEventListener("resize", () => dessinerCourbe());
-
-// Part des surfaces agricoles en bio ou en conversion, en %.
-// Agence Bio de 2019 à 2024, puis registre de l'IGN (outils/faire-carte.py l'affiche).
-const BIO = [[2019, 50], [2020, 55], [2021, 55], [2022, 56], [2023, 55], [2024, 56], [2025, 41]];
-
-function dessinerBio() {
-  const svg = $("bio");
-  const l = svg.clientWidth, h = 150;
-  const x = (i) => 24 + i * (l - 48) / (BIO.length - 1);
-  const y = (n) => h - 30 - n * 1.5;
-  svg.setAttribute("viewBox", `0 0 ${l} ${h}`);
-  svg.innerHTML = `
-    <line class="axe" x1="0" x2="${l}" y1="${h - 30}" y2="${h - 30}"/>
-    <polyline class="trace" points="${BIO.map(([, n], i) => `${x(i)},${y(n)}`).join(" ")}"/>
-    ${BIO.map(([an, n], i) => `<circle cx="${x(i)}" cy="${y(n)}" r="5"/>
-      <text class="valeur" x="${x(i)}" y="${y(n) - 13}" text-anchor="middle">${n}</text>
-      <text x="${x(i)}" y="${h - 8}" text-anchor="middle">${an}</text>`).join("")}`;
-}
-dessinerBio();
-addEventListener("resize", dessinerBio);
 
 // Logements selon l'Insee : année, habités à l'année, secondaires, vacants.
 const LOGEMENTS = [

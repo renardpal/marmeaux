@@ -119,8 +119,7 @@ h2, .titre { margin-bottom: 28px; }
 .annee input::-moz-range-track { height: 1px; background: var(--lie); }
 .annee input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--lie); }
 .annee input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--lie); }
-.bio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; line-height: 1.4; }
-#bio { height: 150px; margin: 12px 0 28px; }
+.bio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 28px; line-height: 1.4; }
 .bio b { font-size: 52px; font-weight: 200; line-height: 1; color: var(--lie); white-space: nowrap; }
 .champs h4 { margin: 0 0 10px; font-size: 21px; font-weight: 300; color: var(--lie); }
 .cultures { display: flex; flex-wrap: wrap; gap: 8px; }
