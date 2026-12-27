@@ -79,6 +79,7 @@ section { padding: 0 max(6vw, 20px); }
 .demarches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 44px); }
 .par-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .demarches li { color: var(--doux); }
+.demarches li:only-child { grid-column: 1 / -1; }
 .demarches a, .demarches b { display: block; font-weight: 500; color: var(--encre); }
 
 .demarches .suite { display: inline; font: inherit; }
