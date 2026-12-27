@@ -132,7 +132,46 @@ $("courbe").addEventListener("pointerdown", survolerCourbe);
 $("courbe").addEventListener("pointerleave", () => dessinerCourbe());
 addEventListener("resize", () => dessinerCourbe());
 
-// Âges et logements : autant de signes que le nombre écrit au bout de la ligne.
+// Logements selon l'Insee : année, habités à l'année, secondaires, vacants.
+const LOGEMENTS = [
+  [1968, 33, 19, 11], [1975, 30, 27, 5], [1982, 29, 28, 8], [1990, 26, 35, 3], [1999, 36, 27, 6],
+  [2007, 37, 24, 10], [2012, 40, 22, 9], [2017, 42, 26, 7], [2023, 39, 28, 7],
+];
+const MARGE_NOMS = 128;
+
+function dessinerLogements(survol) {
+  const svg = $("logements");
+  const l = svg.clientWidth, h = 340, haut = 40, bas = 34, bord = 22;
+  const [debut, fin] = [LOGEMENTS[0], LOGEMENTS.at(-1)];
+  const x = (an) => bord + (an - debut[0]) / (fin[0] - debut[0]) * (l - bord - MARGE_NOMS);
+  const y = (n) => h - bas - n / 42 * (h - bas - haut);
+  const lu = survol || fin;
+  const courbes = [["habites", "à l'année"], ["secondaires", "secondaires"], ["vacants", "vacants"]];
+  svg.setAttribute("viewBox", `0 0 ${l} ${h}`);
+  svg.innerHTML = `
+    <line class="axe" x1="0" x2="${l}" y1="${h - bas}" y2="${h - bas}"/>
+    ${survol ? `<line class="axe" x1="${x(lu[0])}" x2="${x(lu[0])}" y1="26" y2="${h - bas}"/>
+      <text class="valeur" x="${x(lu[0])}" y="18" text-anchor="middle">${lu[0]}</text>` : ""}
+    ${[1970, 1990, 2010].map((an) => `<text x="${x(an)}" y="${h - 8}" text-anchor="middle">${an}</text>`).join("")}
+    ${courbes.map(([classe, nom], i) => `
+      <polyline class="trace ${classe}" points="${LOGEMENTS.map((r) => `${x(r[0])},${y(r[i + 1])}`).join(" ")}"/>
+      <circle cx="${x(lu[0])}" cy="${y(lu[i + 1])}" r="5"/>
+      <text x="${x(fin[0]) + 12}" y="${y(fin[i + 1]) + 6}"><tspan class="valeur">${lu[i + 1]}</tspan> ${nom}</text>`).join("")}`;
+}
+
+function survolerLogements(e) {
+  const cadre = $("logements").getBoundingClientRect();
+  const an = 1968 + (e.clientX - cadre.left - 22) / (cadre.width - 22 - MARGE_NOMS) * (LOGEMENTS.at(-1)[0] - 1968);
+  dessinerLogements(LOGEMENTS.reduce((a, r) => (Math.abs(r[0] - an) < Math.abs(a[0] - an) ? r : a)));
+}
+
+dessinerLogements();
+$("logements").addEventListener("pointermove", survolerLogements);
+$("logements").addEventListener("pointerdown", survolerLogements);
+$("logements").addEventListener("pointerleave", () => dessinerLogements());
+addEventListener("resize", () => dessinerLogements());
+
+// Âges : autant de points que le nombre écrit au bout de la ligne.
 document.querySelectorAll(".signes b").forEach((b) => {
   const signes = document.createElement("div");
   signes.innerHTML = "<i></i>".repeat(Number(b.textContent));
