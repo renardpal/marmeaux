@@ -32,8 +32,6 @@ a[href^="tel:"] { white-space: nowrap; }
 /* Sous le titre de page : partie (h2), intertitre (h3), texte. */
 h2 { margin-bottom: 22px; font-size: clamp(27px, 2.5vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.005em; color: var(--lie); }
 h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; font-weight: 500; }
-/* Sur l'accueil, les parties sont des rubriques et ont un grand titre. */
-.accueil h2 { margin-bottom: clamp(28px, 3.6vw, 48px); font-size: clamp(46px, 5.8vw, 74px); line-height: 1.05; font-weight: 200; letter-spacing: -.02em; color: var(--lie); }
 
 a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 14 14' fill='none' stroke='%236b5d62' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.5H2.5v9h9V8M8.5 1.5h4v4M12.3 1.7 6.8 7.2'/%3E%3C/svg%3E") / "nouvel onglet"; display: inline-block; margin-left: .3em; line-height: 1; }
 
@@ -46,6 +44,7 @@ a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .entree img { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; height: 78%; }
 .entree h1 { font-size: clamp(60px, 11vw, 160px); font-weight: 200; line-height: 1; letter-spacing: -.03em; margin: clamp(28px, 4vw, 56px) 0 0 -.04em; }
 .entree p { font-size: clamp(18px, 1.6vw, 22px); font-style: italic; margin-top: 8px; }
+.entree .acces { margin-top: 20px; font-size: 18px; font-style: normal; }
 .entree :focus-visible { outline-color: var(--clair); }
 .page .entree { min-height: clamp(250px, 26vw, 360px); }
 .page .entree h1 { font-size: clamp(32px, 6vw, 80px); letter-spacing: -.02em; }
@@ -57,9 +56,9 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-co
 
 /* Sections */
 section { padding: 0 max(6vw, 20px); }
-.large { max-width: 1240px; margin: auto; padding: clamp(48px, 5vw, 72px) 0 clamp(64px, 8vw, 112px); border-top: 2px solid var(--lie); }
+.large { max-width: 1240px; margin: auto; padding: clamp(48px, 5vw, 72px) 0 clamp(64px, 8vw, 112px); }
 .partie .large { padding: clamp(36px, 3.6vw, 48px) 0 clamp(48px, 6vw, 80px); border-top: 1px solid var(--trait); }
-.premiere .large, .page section > .large, .page .partie:first-child .large { border: 0; }
+section > .large, .partie:first-child .large { border: 0; }
 .deux { display: grid; gap: clamp(36px, 6vw, 96px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .une { display: grid; gap: clamp(40px, 8vw, 120px); grid-template-columns: 340px minmax(0, 1fr); }
 
@@ -68,8 +67,6 @@ section { padding: 0 max(6vw, 20px); }
 .apres { margin-top: 16px; }
 
 .paires { display: grid; gap: 20px; }
-.accueil .paires { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
-.accueil .paires + .apres { margin-top: 36px; }
 .mairie dt { font-style: italic; color: var(--doux); }
 .mairie dd { overflow-wrap: anywhere; }
 .tel { font-size: 30px; font-weight: 300; line-height: 1.3; }
@@ -102,7 +99,7 @@ section { padding: 0 max(6vw, 20px); }
 .urgences a { display: block; margin-bottom: 4px; font-size: clamp(36px, 3.6vw, 46px); font-weight: 300; font-style: normal; line-height: 1; color: var(--lie); text-decoration: none; font-variant-numeric: lining-nums; }
 .urgences a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
-/* Le village */
+/* Accueil : le village */
 .courbe { display: block; width: 100%; height: 340px; touch-action: pan-y; }
 .courbe .axe { stroke: var(--trait); }
 .courbe .trace { fill: none; stroke: var(--lie); stroke-width: 2; stroke-linejoin: round; }
@@ -170,7 +167,6 @@ footer :focus-visible { outline-color: var(--clair); }
 }
 @media (max-width: 860px) {
   .une { grid-template-columns: minmax(0, 1fr); }
-  #mairie { padding-top: 48px; border-top: 2px solid var(--lie); }
 }
 @media (max-width: 720px) {
   .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
