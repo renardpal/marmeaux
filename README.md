@@ -1,2 +1,10 @@
-# marmeaux
-Site de la commune de Marmeaux
+# Site de Marmeaux
+
+Le site est dans le dossier `docs/`, publié par GitHub Pages : ce qui arrive sur la branche `main` est mis en ligne. Il n'y a rien à installer.
+
+- Actualités : elles viennent de PanneauPocket, rien à faire.
+- Eau du robinet : lue en direct sur Hub'Eau, rien à faire.
+- Horaires, élus, associations : à modifier dans `docs/index.html`.
+- Hébergeur : indiqué dans `docs/mentions-legales.html`, à changer si le site déménage.
+- Dessin du relief : `outils/faire-relief.py`, à ne relancer que pour changer le dessin.
+- Carte des champs : lancer `outils/faire-carte.py 2026` quand l'IGN publie le registre 2026, puis remplacer 2025 par 2026 dans `docs/index.html` (curseur de l'année).
