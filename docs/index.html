@@ -7,7 +7,7 @@
   <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires et coordonnées de la mairie, élus, école, démarches, histoire et population du village, carte des cultures, annonces immobilières.">
   <link rel="canonical" href="https://marmeaux.fr/">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=aa2b0ad7">
+  <link rel="stylesheet" href="style.css?v=201b7d4e">
 </head>
 <body>
 <a class="evitement" href="#actualites">Aller au contenu</a>
@@ -202,23 +202,24 @@
 
   <div id="champs" class="partie">
     <div class="large champs">
-      <div>
+      <div class="reglages">
         <h3 class="titre">Ce qui pousse à Marmeaux</h3>
-        <p>Depuis 2015, la luzerne et le trèfle ont gagné du terrain, de 30 à 126 hectares. Le colza, lui, a disparu en 2019 avant de revenir.</p>
         <div class="annee">
           <label for="annee">Année</label> <output id="annee-lue" for="annee">2025</output>
           <input id="annee" type="range" min="2015" max="2025" value="2025">
         </div>
         <p id="bio" class="bio"><b>41 %</b> <span>des surfaces agricoles de la commune étaient en bio en 2025.</span></p>
+      </div>
+      <div class="legende">
         <h4 id="titre-cultures">Montrer sur la carte</h4>
         <ul id="cultures" class="cultures" aria-labelledby="titre-cultures"></ul>
         <p class="note">Choisissez une ou plusieurs cultures. Touchez un champ pour savoir ce qui y pousse.</p>
       </div>
       <div>
-        <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des cultures donne la surface de chacune."></svg>
+        <svg id="carte" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des cultures donne la surface de chacune."></svg>
         <p id="champ" class="champ" aria-live="polite"></p>
-        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC. Parcelles bio ou en conversion : Agence Bio (2019 à 2024) et IGN (2025).</p>
       </div>
+      <p class="note sources">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC. Parcelles bio ou en conversion : Agence Bio (2019 à 2024) et IGN (2025).</p>
     </div>
   </div>
 
