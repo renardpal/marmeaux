@@ -138,7 +138,6 @@ function survolerCourbe(e) {
 }
 
 dessinerCourbe();
-$("recensements").innerHTML = RECENSEMENTS.map(([an, n]) => `<tr><th scope="row">${an}</th><td>${n}</td></tr>`).join("");
 $("courbe").addEventListener("pointermove", survolerCourbe);
 $("courbe").addEventListener("pointerdown", survolerCourbe);
 $("courbe").addEventListener("pointerleave", () => dessinerCourbe());

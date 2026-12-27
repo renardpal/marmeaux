@@ -62,12 +62,13 @@ h2, .titre { margin-bottom: 28px; }
 .panneau { display: block; width: 100%; max-width: 340px; height: 680px; border: 0; }
 .apres { margin-top: 16px; }
 
-.paires { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.paires { display: grid; gap: 20px; }
 .mairie dt { font-style: italic; color: var(--doux); }
 .mairie dd { overflow-wrap: anywhere; }
 .tel { font-size: 30px; font-weight: 300; line-height: 1.3; }
-.mairie h3 { font-size: 26px; font-weight: 300; color: var(--lie); margin: 48px 0 14px; }
-.elus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+.mairie h3 { font-size: 26px; font-weight: 300; color: var(--lie); margin: 0 0 14px; }
+.mairie .deux { gap: 44px clamp(32px, 4vw, 56px); }
+.elus { display: grid; gap: 12px; }
 .elus li { color: var(--doux); line-height: 1.4; }
 .elus b { display: block; color: var(--encre); }
 
@@ -136,15 +137,6 @@ h2, .titre { margin-bottom: 28px; }
 .champ { min-height: 1.6em; font-style: italic; text-align: center; }
 .note { font-size: 16px; line-height: 1.5; color: var(--doux); margin-top: 14px; }
 
-.liste summary { cursor: pointer; padding: 10px 0; text-decoration: underline; text-decoration-color: #b79aa3; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-.defile { max-height: 480px; overflow: auto; }
-table { width: 100%; max-width: 820px; border-collapse: collapse; font-size: 17px; }
-caption { text-align: left; font-weight: 500; padding: 8px 0; }
-th { text-align: left; font-weight: 400; }
-thead th { font-style: italic; color: var(--doux); }
-th, td { padding: 7px 16px 7px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
-td:last-child { white-space: nowrap; }
-
 #village p + p { margin-top: 1em; }
 .dates { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 32px; align-items: baseline; }
 .dates dt { font-size: 38px; line-height: 1.1; font-weight: 200; color: var(--lie); }
@@ -177,8 +169,6 @@ footer :focus-visible { outline-color: var(--clair); }
   .entree h1 { font-size: 15.5vw; }
   .sms { grid-column: 1 / -1; }
   .entree img { height: 60%; }
-  .paires { grid-template-columns: minmax(0, 1fr); }
-  .elus { column-gap: 16px; }
   .urgences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cultures button { grid-template-columns: minmax(8.6em, auto) minmax(0, 1fr) minmax(3.4em, auto); }
   #carte text.bourg { font-size: 88px; }
