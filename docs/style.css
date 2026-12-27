@@ -48,8 +48,9 @@ a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .entree p { font-size: clamp(18px, 1.6vw, 22px); font-style: italic; margin-top: 8px; }
 .entree :focus-visible { outline-color: var(--clair); }
 .page .entree { min-height: clamp(250px, 26vw, 360px); }
-.page .entree h1 { font-size: clamp(44px, 7vw, 96px); letter-spacing: -.02em; }
-.page .entree img { height: 60%; }
+.page .entree h1 { font-size: clamp(32px, 6vw, 80px); letter-spacing: -.02em; }
+/* Le relief en petit, à droite du titre, pour que la commune reste entière. */
+.page .entree img { left: auto; right: -7%; width: auto; height: 100%; aspect-ratio: 1800 / 760; mask-image: linear-gradient(90deg, transparent, #000 32%); }
 nav { display: flex; flex-wrap: wrap; column-gap: 28px; }
 nav a { padding: 8px 0; text-decoration: none; }
 nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
@@ -188,6 +189,7 @@ footer :focus-visible { outline-color: var(--clair); }
   .entree h1 { font-size: 15.5vw; }
   .sms { grid-column: 1 / -1; }
   .entree img { height: 60%; }
+  .page .entree img { right: -22%; height: 72%; opacity: .6; }
   .urgences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #carte text.bourg { font-size: 88px; }
   #carte text.lieu { display: none; }
