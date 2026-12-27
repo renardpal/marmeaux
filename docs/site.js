@@ -144,6 +144,13 @@ $("courbe").addEventListener("pointerdown", survolerCourbe);
 $("courbe").addEventListener("pointerleave", () => dessinerCourbe());
 addEventListener("resize", () => dessinerCourbe());
 
+// Âges et logements : autant de signes que le nombre écrit au bout de la ligne.
+document.querySelectorAll(".signes b").forEach((b) => {
+  const signes = document.createElement("div");
+  signes.innerHTML = "<i></i>".repeat(Number(b.textContent));
+  b.before(signes);
+});
+
 // Dernière analyse de l'eau du robinet, lue en direct sur Hub'Eau.
 // Si le service ne répond pas, le texte prévu dans la page reste affiché.
 async function afficherEau() {
