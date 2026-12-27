@@ -163,4 +163,7 @@ carte = {
 }
 SORTIE.write_text("// Fabriqué par outils/faire-carte.py, ne pas modifier à la main.\nconst CARTE = "
                   + json.dumps(carte, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+derniers = champs[DERNIERE_ANNEE]
+bio = sum(c[2] for c in derniers if len(c) > 4) / sum(c[2] for c in derniers)
+print(f"Bio en {DERNIERE_ANNEE} : {bio:.0%} des surfaces agricoles")
 print(SORTIE, SORTIE.stat().st_size // 1024, "Ko, bois", round(bois.area / 1e4), "ha")
