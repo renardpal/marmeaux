@@ -7,7 +7,7 @@
   <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires et coordonnées de la mairie, élus, école, démarches, histoire et population du village, carte des cultures, annonces immobilières.">
   <link rel="canonical" href="https://marmeaux.fr/">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=86fe5bd3">
+  <link rel="stylesheet" href="style.css?v=41723384">
 </head>
 <body>
 <a class="evitement" href="#actualites">Aller au contenu</a>
@@ -210,13 +210,15 @@
           <input id="annee" type="range" min="2015" max="2025" value="2025">
         </div>
         <p class="bio"><b>41 %</b> des surfaces agricoles de la commune étaient en bio en 2025.</p>
-        <ul id="cultures" class="cultures"></ul>
-        <p class="note">Touchez une culture pour la repérer, ou un champ pour savoir ce qui y pousse.</p>
+        <svg id="bio" class="courbe" role="img" aria-label="Part des surfaces agricoles en bio : 50 % en 2019, 55 % en 2020 et 2021, 56 % en 2022, 55 % en 2023, 56 % en 2024, 41 % en 2025."></svg>
+        <h4 id="titre-cultures">Montrer sur la carte</h4>
+        <ul id="cultures" class="cultures" aria-labelledby="titre-cultures"></ul>
+        <p class="note">Choisissez une ou plusieurs cultures. Touchez un champ pour savoir ce qui y pousse.</p>
       </div>
       <div>
         <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des cultures donne la surface de chacune."></svg>
         <p id="champ" class="champ" aria-live="polite"></p>
-        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures et parcelles bio déclarées par les agriculteurs au titre de la PAC.</p>
+        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC. Parcelles bio ou en conversion : Agence Bio (2019 à 2024) et IGN (2025).</p>
       </div>
     </div>
   </div>
@@ -246,6 +248,6 @@
   </div>
 </footer>
 <script src="carte.js?v=953e3aab"></script>
-<script src="site.js?v=3877f774"></script>
+<script src="site.js?v=de807769"></script>
 </body>
 </html>

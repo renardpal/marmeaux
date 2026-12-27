@@ -16,7 +16,7 @@ const CULTURES = {
 
 const $ = (id) => document.getElementById(id);
 const nombre = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
-let choix = null;
+const choix = new Set(); // cultures choisies ; vide = toutes
 
 function dessinerCarte() {
   const [l, h] = CARTE.taille;
@@ -41,9 +41,9 @@ function dessinerCarte() {
 
 function appliquerChoix() {
   document.querySelectorAll("#parcelles .c").forEach((p) =>
-    p.classList.toggle("pale", choix !== null && p.dataset.g !== choix));
+    p.classList.toggle("pale", choix.size > 0 && !choix.has(p.dataset.g)));
   document.querySelectorAll("#cultures button").forEach((b) =>
-    b.setAttribute("aria-pressed", b.dataset.g === choix));
+    b.setAttribute("aria-pressed", b.dataset.g ? choix.has(b.dataset.g) : choix.size === 0));
 }
 
 function afficherAnnee() {
@@ -56,13 +56,9 @@ function afficherAnnee() {
   $("champ").textContent = "";
   $("parcelles").innerHTML = champs.map(([g, , , d], i) =>
     `<path class="c" data-g="${g}" data-i="${i}" fill="${CULTURES[g][1]}" fill-rule="evenodd" d="${d}"/>`).join("");
-  $("cultures").innerHTML = Object.entries(CULTURES).map(([g, [nom, couleur]]) => {
-    const ha = total[g] || 0;
-    // 235 ha : la plus grande surface d'une culture sur toute la période
-    return `<li><button type="button" data-g="${g}"><span>${nom}</span>
-      <span><i style="width:${Math.min(100, ha / 2.35)}%;background:${couleur}"></i></span>
-      <span>${nombre(ha)} ha</span></button></li>`;
-  }).join("");
+  $("cultures").innerHTML = `<li><button type="button">Toutes les cultures</button></li>`
+    + Object.entries(CULTURES).map(([g, [nom, couleur]]) =>
+      `<li><button type="button" data-g="${g}"><i style="background:${couleur}"></i>${nom} <span>${nombre(total[g] || 0)} ha</span></button></li>`).join("");
   appliquerChoix();
 }
 
@@ -83,7 +79,8 @@ $("parcelles").addEventListener("click", montrerChamp);
 $("cultures").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  choix = choix === b.dataset.g ? null : b.dataset.g;
+  if (!b.dataset.g) choix.clear();
+  else if (!choix.delete(b.dataset.g)) choix.add(b.dataset.g);
   appliquerChoix();
 });
 
@@ -131,6 +128,26 @@ $("courbe").addEventListener("pointermove", survolerCourbe);
 $("courbe").addEventListener("pointerdown", survolerCourbe);
 $("courbe").addEventListener("pointerleave", () => dessinerCourbe());
 addEventListener("resize", () => dessinerCourbe());
+
+// Part des surfaces agricoles en bio ou en conversion, en %.
+// Agence Bio de 2019 à 2024, puis registre de l'IGN (outils/faire-carte.py l'affiche).
+const BIO = [[2019, 50], [2020, 55], [2021, 55], [2022, 56], [2023, 55], [2024, 56], [2025, 41]];
+
+function dessinerBio() {
+  const svg = $("bio");
+  const l = svg.clientWidth, h = 150;
+  const x = (i) => 24 + i * (l - 48) / (BIO.length - 1);
+  const y = (n) => h - 30 - n * 1.5;
+  svg.setAttribute("viewBox", `0 0 ${l} ${h}`);
+  svg.innerHTML = `
+    <line class="axe" x1="0" x2="${l}" y1="${h - 30}" y2="${h - 30}"/>
+    <polyline class="trace" points="${BIO.map(([, n], i) => `${x(i)},${y(n)}`).join(" ")}"/>
+    ${BIO.map(([an, n], i) => `<circle cx="${x(i)}" cy="${y(n)}" r="5"/>
+      <text class="valeur" x="${x(i)}" y="${y(n) - 13}" text-anchor="middle">${n}</text>
+      <text x="${x(i)}" y="${h - 8}" text-anchor="middle">${an}</text>`).join("")}`;
+}
+dessinerBio();
+addEventListener("resize", dessinerBio);
 
 // Logements selon l'Insee : année, habités à l'année, secondaires, vacants.
 const LOGEMENTS = [
