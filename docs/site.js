@@ -64,6 +64,23 @@ function afficherAnnee() {
       <span>${nombre(ha)} ha</span></button></li>`;
   }).join("");
   appliquerChoix();
+  listerChamps(annee);
+}
+
+// La carte en version texte, pour qui ne la voit pas ou n'utilise pas la souris.
+function listerChamps(annee) {
+  const lieux = [["Le bourg", ...CARTE.eglise], ...CARTE.noms];
+  const lignes = [...document.querySelectorAll("#parcelles .c")].map((p) => {
+    const b = p.getBBox();
+    const loin = ([, x, y]) => Math.hypot(x - b.x - b.width / 2, y - b.y - b.height / 2);
+    const lieu = lieux.reduce((a, l) => (loin(l) < loin(a) ? l : a));
+    const [groupe, code, ha] = CARTE.champs[annee][p.dataset.i];
+    return [lieu[0], CARTE.libelles[code] || CULTURES[groupe][0], `${nombre(ha, 1)} ha`];
+  }).sort((a, b) => a[0].localeCompare(b[0], "fr") || a[1].localeCompare(b[1], "fr"));
+
+  $("titre-liste").textContent = `Les ${lignes.length} parcelles agricoles en ${annee}`;
+  $("liste-champs").innerHTML = lignes.map(([lieu, culture, ha]) =>
+    `<tr><th scope="row">${lieu}</th><td>${culture}</td><td>${ha}</td></tr>`).join("");
 }
 
 function montrerChamp(e) {
@@ -87,6 +104,52 @@ $("cultures").addEventListener("click", (e) => {
   appliquerChoix();
 });
 
+// Population de Marmeaux : Cassini (EHESS) jusqu'en 1962, puis Insee.
+// Au prochain recensement, ajouter une ligne à la fin.
+const RECENSEMENTS = [
+  [1793, 330], [1800, 275], [1806, 274], [1821, 254], [1831, 261], [1836, 245], [1841, 287], [1846, 249],
+  [1851, 257], [1856, 266], [1861, 271], [1866, 299], [1872, 242], [1876, 213], [1881, 223], [1886, 229],
+  [1891, 213], [1896, 200], [1901, 188], [1906, 184], [1911, 152], [1921, 133], [1926, 143], [1931, 132],
+  [1936, 117], [1946, 119], [1954, 112], [1962, 118], [1968, 91], [1975, 84], [1982, 67], [1990, 67],
+  [1999, 83], [2007, 76], [2012, 79], [2017, 93], [2023, 84], [2025, 78],
+];
+const REPERES = [1793, 1866, 1982, RECENSEMENTS.at(-1)[0]];
+
+function dessinerCourbe(survol) {
+  const svg = $("courbe");
+  const l = svg.clientWidth, h = 340, haut = 40, bas = 34, bord = 22;
+  const [debut, fin] = [RECENSEMENTS[0][0], RECENSEMENTS.at(-1)[0]];
+  const x = (an) => bord + (an - debut) / (fin - debut) * (l - 2 * bord);
+  const y = (n) => h - bas - n / 330 * (h - bas - haut);
+  const point = ([an, n]) => {
+    const ancre = x(an) < 80 ? "start" : x(an) > l - 80 ? "end" : "middle";
+    const px = ancre === "start" ? x(an) - 6 : ancre === "end" ? x(an) + 6 : x(an);
+    const trait = survol ? `<line class="axe" x1="${x(an)}" x2="${x(an)}" y1="26" y2="${h - bas}"/>` : "";
+    return `${trait}<circle cx="${x(an)}" cy="${y(n)}" r="5"/>
+      <text class="valeur" x="${px}" y="${survol ? 18 : y(n) - 14}" text-anchor="${ancre}">${survol ? `${an} : ${n} habitants` : n}</text>`;
+  };
+  svg.setAttribute("viewBox", `0 0 ${l} ${h}`);
+  svg.innerHTML = `
+    <line class="axe" x1="0" x2="${l}" y1="${h - bas}" y2="${h - bas}"/>
+    ${[1800, 1850, 1900, 1950, 2000].map((an) => `<text x="${x(an)}" y="${h - 8}" text-anchor="middle">${an}</text>`).join("")}
+    <polyline class="trace" points="${RECENSEMENTS.map(([an, n]) => `${x(an)},${y(n)}`).join(" ")}"/>
+    ${(survol ? [survol] : RECENSEMENTS.filter(([an]) => REPERES.includes(an))).map(point).join("")}`;
+}
+
+function survolerCourbe(e) {
+  const cadre = $("courbe").getBoundingClientRect();
+  const position = (e.clientX - cadre.left - 22) / (cadre.width - 44);
+  const an = 1793 + position * (RECENSEMENTS.at(-1)[0] - 1793);
+  dessinerCourbe(RECENSEMENTS.reduce((a, r) => (Math.abs(r[0] - an) < Math.abs(a[0] - an) ? r : a)));
+}
+
+dessinerCourbe();
+$("recensements").innerHTML = RECENSEMENTS.map(([an, n]) => `<tr><th scope="row">${an}</th><td>${n}</td></tr>`).join("");
+$("courbe").addEventListener("pointermove", survolerCourbe);
+$("courbe").addEventListener("pointerdown", survolerCourbe);
+$("courbe").addEventListener("pointerleave", () => dessinerCourbe());
+addEventListener("resize", () => dessinerCourbe());
+
 // Dernière analyse de l'eau du robinet, lue en direct sur Hub'Eau.
 // Si le service ne répond pas, le texte prévu dans la page reste affiché.
 async function afficherEau() {
@@ -100,9 +163,15 @@ async function afficherEau() {
   const durete = memeJour.find((m) => m.libelle_parametre === "Titre hydrotimétrique");
   const jour = new Date(derniere.date_prelevement).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
-  const lignes = [`Analyse du ${jour}\u00a0: «\u00a0${(derniere.conclusion_conformite_prelevement || "").trim()}\u00a0»`];
-  if (nitrates) lignes.push(`Nitrates : ${nombre(nitrates.resultat_numerique, 1)} mg/L, pour une limite de 50.`);
-  if (durete) lignes.push(`Dureté : ${nombre(durete.resultat_numerique)} °f.`);
-  $("eau").replaceChildren(...lignes.map((t) => Object.assign(document.createElement("p"), { textContent: t })));
+  const avis = document.createElement("q");
+  avis.textContent = (derniere.conclusion_conformite_prelevement || "").trim();
+  const lignes = [[`Analyse du ${jour}\u00a0: `, avis]];
+  if (nitrates) lignes.push([`Nitrates : ${nombre(nitrates.resultat_numerique, 1)} mg/L, pour une limite de 50.`]);
+  if (durete) lignes.push([`Dureté : ${nombre(durete.resultat_numerique)} °f.`]);
+  $("eau").replaceChildren(...lignes.map((contenu) => {
+    const p = document.createElement("p");
+    p.append(...contenu);
+    return p;
+  }));
 }
 afficherEau().catch(() => {});

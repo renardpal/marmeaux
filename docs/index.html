@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commune de Marmeaux (Yonne)</title>
-  <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires et coordonnées de la mairie, élus, école, démarches, annonces immobilières et carte des cultures.">
+  <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : actualités, horaires et coordonnées de la mairie, élus, école, démarches, histoire et population du village, carte des cultures, annonces immobilières.">
   <link rel="canonical" href="https://marmeaux.fr/">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -20,12 +20,10 @@
     <a href="#demarches">Démarches</a>
     <a href="#pratique">Pratique</a>
     <a href="#associations">Associations</a>
-    <a href="#s-installer">S'installer</a>
-    <a href="#champs">Les champs</a>
-    <a href="#village">Le village</a>
+    <a href="#decouvrir">Découvrir</a>
   </nav>
   <h1>Marmeaux</h1>
-  <p>Commune de l'Yonne, 84 habitants</p>
+  <p>Commune de l'Yonne, 78 habitants</p>
   <img src="relief.svg" alt="Dessin au trait du relief autour de Marmeaux, le village marqué d'un point">
 </header>
 
@@ -111,6 +109,7 @@
         <li><a href="tel:18">18</a>Pompiers</li>
         <li><a href="tel:15">15</a>Samu</li>
         <li><a href="tel:17">17</a>Gendarmerie</li>
+        <li class="sms"><a href="sms:114">114</a>Urgences par SMS, pour les personnes sourdes ou malentendantes</li>
       </ul>
       <div class="infos">
         <div>
@@ -143,9 +142,95 @@
     </div>
   </section>
 
-  <section id="s-installer">
+  <section id="decouvrir" class="decouvrir">
+    <div class="large">
+      <h2>Découvrir Marmeaux</h2>
+      <ul class="sommaire">
+        <li><a href="#village">Le village</a></li>
+        <li><a href="#population">Les habitants</a></li>
+        <li><a href="#champs">Les champs</a></li>
+        <li><a href="#s-installer">S'installer</a></li>
+      </ul>
+    </div>
+
+  <div id="village" class="partie">
+    <div class="large deux">
+      <div>
+        <h3 class="titre">Le village</h3>
+        <p>Marmeaux s'étend sur 1 076 hectares, entre 230 et 339 mètres d'altitude. Près des deux tiers de la commune sont cultivés, le reste est surtout de la forêt.</p>
+        <p>À voir : l'église Saint-Michel, la petite chapelle et sa pierre tombale de 1652, le lavoir, la fontaine Garnier et le monument aux morts, signé du sculpteur Edme Marie Cadoux.</p>
+        <p><a href="https://fr.wikipedia.org/wiki/Marmeaux">Marmeaux sur Wikipédia</a></p>
+        <p class="note">En haut de page, le relief réel de la commune et de ses environs, vu du sud. Les traits clairs sont à Marmeaux. Altitudes : IGN.</p>
+      </div>
+      <dl class="dates">
+        <dt>747</dt><dd>Le village apparaît sous le nom de Marcomania, qui viendrait des Marcomans, un peuple germanique.</dd>
+        <dt>1270</dt><dd>Le chevalier Jean de Marmeaux vend ses biens au duc de Bourgogne.</dd>
+        <dt>1806</dt><dd>La nef de l'église est reconstruite. Les quatre piliers et les arcades du clocher sont plus anciens.</dd>
+        <dt>1840</dt><dd>François Garnier, entrepreneur du ciment de Vassy, fait bâtir une grande demeure dans le village où il avait enseigné à 16 ans. Il devient député de l'Yonne en 1846. Sa famille fera venir l'eau et aidera à construire la mairie.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div id="population" class="partie">
+    <div class="large">
+      <h3 class="titre">Les habitants</h3>
+      <p class="intro">Marmeaux comptait 330 habitants au recensement de 1793, et encore 299 en 1866. Le village est descendu à 67 dans les années 1980. Il en compte 78 aujourd'hui.</p>
+      <svg id="courbe" class="courbe" role="img" aria-label="Courbe de la population de 1793 à 2025 : 330 habitants en 1793, 299 en 1866, 67 en 1982, 78 en 2025. Le tableau, sous la courbe, donne tous les recensements."></svg>
+      <details class="liste">
+        <summary>Voir tous les recensements</summary>
+        <div class="defile" tabindex="0" role="region" aria-labelledby="titre-recensements">
+          <table>
+            <caption id="titre-recensements">Population de Marmeaux depuis 1793</caption>
+            <thead><tr><th scope="col">Année</th><th scope="col">Habitants</th></tr></thead>
+            <tbody id="recensements"></tbody>
+          </table>
+        </div>
+      </details>
+      <ul class="chiffres">
+        <li><b>13</b>habitants de moins de 15 ans</li>
+        <li><b>25</b>habitants de 65 ans ou plus</li>
+        <li><b>67</b>électeurs inscrits aux municipales de 2026</li>
+        <li><b>39</b>logements occupés à l'année, dont sept sur dix par leurs propriétaires</li>
+        <li><b>28</b>résidences secondaires, contre 19 en 1968</li>
+        <li><b>25</b>des 29 habitants qui ont un emploi travaillent dans une autre commune</li>
+      </ul>
+      <p class="note">Sources : EHESS, base Cassini (1793 à 1962) et Insee (depuis 1968). Âges, logements et emploi : recensement de 2023, des ordres de grandeur pour un si petit village.</p>
+    </div>
+  </div>
+
+  <div id="champs" class="partie">
+    <div class="large champs">
+      <div>
+        <h3 class="titre">Ce qui pousse à Marmeaux</h3>
+        <p>Depuis 2015, la luzerne et le trèfle ont gagné du terrain, de 30 à 126 hectares. Le colza, lui, a disparu en 2019 avant de revenir.</p>
+        <div class="annee">
+          <label for="annee">Année</label> <output id="annee-lue" for="annee">2025</output>
+          <input id="annee" type="range" min="2015" max="2025" value="2025">
+        </div>
+        <ul id="cultures" class="cultures"></ul>
+        <p class="note">Touchez une culture pour la repérer, ou un champ pour savoir ce qui y pousse.</p>
+      </div>
+      <div>
+        <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des champs, sous la carte, donne les mêmes informations."></svg>
+        <p id="champ" class="champ" aria-live="polite"></p>
+        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC.</p>
+      </div>
+      <details class="liste">
+        <summary>Voir la liste des champs</summary>
+        <div class="defile" tabindex="0" role="region" aria-labelledby="titre-liste">
+          <table>
+            <caption id="titre-liste"></caption>
+            <thead><tr><th scope="col">Lieu-dit le plus proche</th><th scope="col">Culture</th><th scope="col">Surface</th></tr></thead>
+            <tbody id="liste-champs"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="s-installer" class="partie">
     <div class="large titre-cote">
-      <h2>S'installer à Marmeaux</h2>
+      <h3 class="titre">S'installer à Marmeaux</h3>
       <div>
         <p class="intro">Une maison à reprendre, un terrain, une location : voici les recherches déjà réglées sur la commune. Appelez aussi la mairie, tout ne passe pas par les annonces.</p>
         <ul class="demarches">
@@ -158,43 +243,7 @@
         </ul>
       </div>
     </div>
-  </section>
-
-  <section id="champs">
-    <div class="large champs">
-      <div>
-        <h2>Ce qui pousse à Marmeaux</h2>
-        <p>Depuis 2015, la luzerne et le trèfle ont gagné du terrain, de 30 à 126 hectares. Le colza, lui, a disparu en 2019 avant de revenir.</p>
-        <div class="annee">
-          <label for="annee">Année <output id="annee-lue" for="annee">2025</output></label>
-          <input id="annee" type="range" min="2015" max="2025" value="2025">
-        </div>
-        <ul id="cultures" class="cultures"></ul>
-        <p class="note">Touchez une culture pour la repérer, ou un champ pour savoir ce qui y pousse.</p>
-      </div>
-      <figure>
-        <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture"></svg>
-        <p id="champ" class="champ" aria-live="polite"></p>
-        <figcaption class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="village">
-    <div class="large deux">
-      <div>
-        <h2>Le village</h2>
-        <p>Marmeaux compte 84 habitants (2022) sur 1 076 hectares, entre 230 et 339 mètres d'altitude. Près des deux tiers de la commune sont cultivés, le reste est surtout de la forêt.</p>
-        <p>À voir : l'église Saint-Michel, la petite chapelle et sa pierre tombale de 1652, le lavoir, la fontaine Garnier et le monument aux morts, signé du sculpteur Edme Marie Cadoux.</p>
-        <p><a href="https://fr.wikipedia.org/wiki/Marmeaux">Marmeaux sur Wikipédia</a></p>
-        <p class="note">En haut de page, le relief réel de la commune et de ses environs, vu du sud. Les traits clairs sont à Marmeaux. Altitudes : IGN.</p>
-      </div>
-      <dl class="dates">
-        <dt>1270</dt><dd>Le chevalier Jean de Marmeaux vend ses biens au duc de Bourgogne.</dd>
-        <dt>1806</dt><dd>La nef de l'église est reconstruite. Les quatre piliers et les arcades du clocher sont plus anciens.</dd>
-        <dt>1846</dt><dd>François Garnier, à qui l'on doit la ferme modèle du village, devient député d'Avallon.</dd>
-      </dl>
-    </div>
+  </div>
   </section>
 </main>
 
