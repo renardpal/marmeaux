@@ -124,7 +124,9 @@ for annee, objets in rpg.items():
         code = f["properties"]["code_cultu"]
         if code in codes:
             libelles[code] = codes[code].replace("’", "'").split(" (")[0]
-        champs[annee].append([GROUPE_DE.get(code, "autres"), code, round(g.area / 1e4, 1), trace(g)])
+        champ = [GROUPE_DE.get(code, "autres"), code, round(g.area / 1e4, 1), trace(g)]
+        # Le registre n'indique les parcelles bio que depuis 2025.
+        champs[annee].append(champ + [1] if f["properties"].get("bio") else champ)
 
 bois = unary_union([g for f in topo["zone_de_vegetation"]
                     if f["properties"]["nature"].startswith(("Bois", "Forêt")) and (g := coupe(f)).area > 0])

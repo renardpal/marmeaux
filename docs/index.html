@@ -135,13 +135,6 @@
   <section id="decouvrir" class="decouvrir">
     <div class="large">
       <h2>Découvrir Marmeaux</h2>
-      <ul class="sommaire">
-        <li><a href="#village">Le village</a></li>
-        <li><a href="#population">Les habitants</a></li>
-        <li><a href="#associations">Les associations</a></li>
-        <li><a href="#champs">Les champs</a></li>
-        <li><a href="#s-installer">S'installer</a></li>
-      </ul>
     </div>
 
   <div id="village" class="partie">
@@ -209,23 +202,14 @@
           <input id="annee" type="range" min="2015" max="2025" value="2025">
         </div>
         <ul id="cultures" class="cultures"></ul>
+        <label class="bio"><input id="bio" type="checkbox"> <span>Parcelles bio en 2025</span> <span id="bio-ha"></span></label>
         <p class="note">Touchez une culture pour la repérer, ou un champ pour savoir ce qui y pousse.</p>
       </div>
       <div>
-        <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des champs, sous la carte, donne les mêmes informations."></svg>
+        <svg id="carte" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des cultures donne la surface de chacune."></svg>
         <p id="champ" class="champ" aria-live="polite"></p>
-        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC.</p>
+        <p class="note">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures et parcelles bio déclarées par les agriculteurs au titre de la PAC.</p>
       </div>
-      <details class="liste">
-        <summary>Voir la liste des champs</summary>
-        <div class="defile" tabindex="0" role="region" aria-labelledby="titre-liste">
-          <table>
-            <caption id="titre-liste"></caption>
-            <thead><tr><th scope="col">Lieu-dit le plus proche</th><th scope="col">Culture</th><th scope="col">Surface</th></tr></thead>
-            <tbody id="liste-champs"></tbody>
-          </table>
-        </div>
-      </details>
     </div>
   </div>
 

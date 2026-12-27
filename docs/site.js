@@ -16,6 +16,7 @@ const CULTURES = {
 
 const $ = (id) => document.getElementById(id);
 const nombre = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
+const DERNIERE = Object.keys(CARTE.champs).at(-1);
 let choix = null;
 
 function dessinerCarte() {
@@ -41,7 +42,7 @@ function dessinerCarte() {
 
 function appliquerChoix() {
   document.querySelectorAll("#parcelles .c").forEach((p) =>
-    p.classList.toggle("pale", choix !== null && p.dataset.g !== choix));
+    p.classList.toggle("pale", (choix !== null && p.dataset.g !== choix) || ($("bio").checked && !p.dataset.bio)));
   document.querySelectorAll("#cultures button").forEach((b) =>
     b.setAttribute("aria-pressed", b.dataset.g === choix));
 }
@@ -54,8 +55,8 @@ function afficherAnnee() {
 
   $("annee-lue").textContent = annee;
   $("champ").textContent = "";
-  $("parcelles").innerHTML = champs.map(([g, , , d], i) =>
-    `<path class="c" data-g="${g}" data-i="${i}" fill="${CULTURES[g][1]}" fill-rule="evenodd" d="${d}"/>`).join("");
+  $("parcelles").innerHTML = champs.map(([g, , , d, bio], i) =>
+    `<path class="c" data-g="${g}"${bio ? ' data-bio="1"' : ""} data-i="${i}" fill="${CULTURES[g][1]}" fill-rule="evenodd" d="${d}"/>`).join("");
   $("cultures").innerHTML = Object.entries(CULTURES).map(([g, [nom, couleur]]) => {
     const ha = total[g] || 0;
     // 235 ha : la plus grande surface d'une culture sur toute la période
@@ -64,23 +65,6 @@ function afficherAnnee() {
       <span>${nombre(ha)} ha</span></button></li>`;
   }).join("");
   appliquerChoix();
-  listerChamps(annee);
-}
-
-// La carte en version texte, pour qui ne la voit pas ou n'utilise pas la souris.
-function listerChamps(annee) {
-  const lieux = [["Le bourg", ...CARTE.eglise], ...CARTE.noms];
-  const lignes = [...document.querySelectorAll("#parcelles .c")].map((p) => {
-    const b = p.getBBox();
-    const loin = ([, x, y]) => Math.hypot(x - b.x - b.width / 2, y - b.y - b.height / 2);
-    const lieu = lieux.reduce((a, l) => (loin(l) < loin(a) ? l : a));
-    const [groupe, code, ha] = CARTE.champs[annee][p.dataset.i];
-    return [lieu[0], CARTE.libelles[code] || CULTURES[groupe][0], `${nombre(ha, 1)} ha`];
-  }).sort((a, b) => a[0].localeCompare(b[0], "fr") || a[1].localeCompare(b[1], "fr"));
-
-  $("titre-liste").textContent = `Les ${lignes.length} parcelles agricoles en ${annee}`;
-  $("liste-champs").innerHTML = lignes.map(([lieu, culture, ha]) =>
-    `<tr><th scope="row">${lieu}</th><td>${culture}</td><td>${ha}</td></tr>`).join("");
 }
 
 function montrerChamp(e) {
@@ -88,13 +72,23 @@ function montrerChamp(e) {
   if (!p) return;
   document.querySelector("#parcelles .vu")?.classList.remove("vu");
   p.classList.add("vu");
-  const [groupe, code, ha] = CARTE.champs[$("annee").value][p.dataset.i];
-  $("champ").textContent = `${CARTE.libelles[code] || CULTURES[groupe][0]}, ${nombre(ha, 1)} ha`;
+  const [groupe, code, ha, , bio] = CARTE.champs[$("annee").value][p.dataset.i];
+  $("champ").textContent = `${CARTE.libelles[code] || CULTURES[groupe][0]}, ${nombre(ha, 1)} ha${bio ? ", bio" : ""}`;
 }
 
+$("bio").checked = false;
 dessinerCarte();
 afficherAnnee();
-$("annee").addEventListener("input", afficherAnnee);
+$("annee").addEventListener("input", () => {
+  $("bio").checked = false;
+  afficherAnnee();
+});
+// Le registre n'indique le bio que pour la dernière année : l'option y ramène la carte.
+$("bio-ha").textContent = `${nombre(CARTE.champs[DERNIERE].reduce((s, [, , ha, , bio]) => s + (bio ? ha : 0), 0))} ha`;
+$("bio").addEventListener("change", () => {
+  if ($("bio").checked) $("annee").value = DERNIERE;
+  afficherAnnee();
+});
 $("parcelles").addEventListener("pointerover", montrerChamp);
 $("parcelles").addEventListener("click", montrerChamp);
 $("cultures").addEventListener("click", (e) => {
