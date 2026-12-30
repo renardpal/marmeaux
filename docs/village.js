@@ -199,10 +199,3 @@ $("logements").addEventListener("pointermove", survolerLogements);
 $("logements").addEventListener("pointerdown", survolerLogements);
 $("logements").addEventListener("pointerleave", () => dessinerLogements());
 addEventListener("resize", () => dessinerLogements());
-
-// Âges : autant de points que le nombre écrit au bout de la ligne.
-document.querySelectorAll(".signes b").forEach((b) => {
-  const signes = document.createElement("div");
-  signes.innerHTML = "<i></i>".repeat(Number(b.textContent));
-  b.before(signes);
-});
