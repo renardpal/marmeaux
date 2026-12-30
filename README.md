@@ -8,7 +8,7 @@ Le site est dans le dossier `docs/`, publié par GitHub Pages : ce qui arrive su
 - Eau du robinet : lue en direct sur Hub'Eau, rien à faire.
 - Horaires et coordonnées de la mairie : à changer à deux endroits de `docs/index.html` (le texte, et la fiche pour Google en haut du fichier).
 - Élus : `docs/index.html`. Écoles et santé : `docs/ecole-sante.html`. Associations : `docs/decouvrir.html`. Annonces et trajets : `docs/s-installer.html`.
-- Population : l'Insee la met à jour chaque année en décembre. À changer dans `docs/index.html` (en haut de page), dans `docs/decouvrir.html` (« Les habitants »), et dans la liste `RECENSEMENTS` de `docs/village.js`. Logements : liste `LOGEMENTS` du même fichier.
+- Population : l'Insee la met à jour chaque année en décembre. À changer dans `docs/index.html` (en haut de page), dans `docs/s-installer.html` (description et phrase du haut), dans `docs/decouvrir.html` (« Les habitants »), et dans la liste `RECENSEMENTS` de `docs/village.js`. Logements : liste `LOGEMENTS` du même fichier.
 - `pratique.html`, `vivre-ici.html`, `mairie.html`, `village.html` et `se-loger.html` sont d'anciennes adresses, qui renvoient aux nouvelles pages.
 - Hébergeur : indiqué dans `docs/mentions-legales.html`, à changer si le site déménage.
 - Dessin du relief : `outils/faire-relief.py`, à ne relancer que pour changer le dessin.

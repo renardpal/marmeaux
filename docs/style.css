@@ -45,7 +45,6 @@ a[target]::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .entree img { position: absolute; z-index: 0; right: -7%; bottom: 0; height: 100%; aspect-ratio: 1800 / 760; mask-image: linear-gradient(90deg, transparent, #000 32%); }
 .entree h1 { font-size: clamp(60px, 9vw, 136px); font-weight: 200; line-height: 1; letter-spacing: -.03em; margin: clamp(28px, 4vw, 56px) 0 0 -.04em; }
 .entree p { font-size: clamp(18px, 1.6vw, 22px); font-style: italic; margin-top: 8px; }
-.entree .acces { margin-top: 20px; font-size: 18px; font-style: normal; }
 .entree :focus-visible { outline-color: var(--clair); }
 .page .entree { min-height: clamp(250px, 26vw, 360px); }
 .page .entree h1 { font-size: clamp(32px, 6vw, 80px); letter-spacing: -.02em; }
@@ -92,6 +91,7 @@ section > .large, .partie:first-child .large { border: 0; }
 .themes > div:last-child { padding-bottom: 0; }
 
 .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 44px); line-height: 1.4; }
+.accroche { max-width: 34em; margin-bottom: 56px; font-size: clamp(20px, 1.9vw, 24px); font-weight: 300; line-height: 1.5; }
 .icones li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; }
 .icones svg { width: 30px; height: 30px; fill: none; stroke: var(--lie); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 .chiffres b { display: block; margin-bottom: 6px; font-size: 32px; font-weight: 300; line-height: 1; color: var(--lie); }
