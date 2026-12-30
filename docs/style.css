@@ -92,10 +92,9 @@ section > .large, .partie:first-child .large { border: 0; }
 .themes > div:last-child { padding-bottom: 0; }
 
 .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 44px); line-height: 1.4; }
-#habiter h2 { white-space: nowrap; }
 .icones li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; }
 .icones svg { width: 30px; height: 30px; fill: none; stroke: var(--lie); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.chiffres b { display: block; margin-bottom: 6px; font-size: 32px; font-weight: 300; line-height: 1; white-space: nowrap; color: var(--lie); }
+.chiffres b { display: block; margin-bottom: 6px; font-size: 32px; font-weight: 300; line-height: 1; color: var(--lie); }
 
 .urgences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.7fr); gap: 20px; font-style: italic; color: var(--doux); }
 .urgences a { display: block; margin-bottom: 4px; font-size: clamp(36px, 3.6vw, 46px); font-weight: 300; font-style: normal; line-height: 1; color: var(--lie); text-decoration: none; font-variant-numeric: lining-nums; }
