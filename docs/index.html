@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commune de Marmeaux (Yonne)</title>
-  <meta name="description" content="Site de la commune de Marmeaux, dans l'Yonne : histoire, habitants, associations et champs du village, actualités et horaires de la mairie.">
+  <title>Commune de Marmeaux (Yonne) : actualités et mairie</title>
+  <meta name="description" content="Actualités de la commune de Marmeaux, dans l'Yonne, horaires d'ouverture, téléphone et adresse de la mairie, et membres du conseil municipal.">
   <link rel="canonical" href="https://renardpal.github.io/marmeaux/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Marmeaux">
-  <meta property="og:title" content="Commune de Marmeaux (Yonne)">
-  <meta property="og:description" content="Site de la commune de Marmeaux, dans l'Yonne : histoire, habitants, associations et champs du village, actualités et horaires de la mairie.">
+  <meta property="og:title" content="Commune de Marmeaux (Yonne) : actualités et mairie">
+  <meta property="og:description" content="Actualités de la commune de Marmeaux, dans l'Yonne, horaires d'ouverture, téléphone et adresse de la mairie, et membres du conseil municipal.">
   <meta property="og:url" content="https://renardpal.github.io/marmeaux/">
   <meta property="og:image" content="https://renardpal.github.io/marmeaux/apercu.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,14 +21,39 @@
   <script>
     // Le site tenait avant sur une seule page : les anciens liens mènent à la bonne.
     const PAGES = {
-      actualites: "mairie", mairie: "mairie", conseil: "mairie", pratique: "demarches", demarches: "demarches",
-      "vivre-ici": "ecole-sante", ecole: "ecole-sante", "s-installer": "s-installer",
+      village: "decouvrir", population: "decouvrir", associations: "decouvrir", champs: "decouvrir",
+      pratique: "demarches", demarches: "demarches", "vivre-ici": "ecole-sante", ecole: "ecole-sante",
+      "s-installer": "s-installer",
     };
     const ancre = location.hash.slice(1);
     if (PAGES[ancre]) location.replace(`${PAGES[ancre]}.html#${ancre}`);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "WebSite", "name": "Marmeaux", "alternateName": "Commune de Marmeaux", "url": "https://renardpal.github.io/marmeaux/"}
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CityHall",
+      "name": "Mairie de Marmeaux",
+      "url": "https://renardpal.github.io/marmeaux/",
+      "image": "https://renardpal.github.io/marmeaux/apercu.jpg",
+      "telephone": "+33386321807",
+      "email": "mairie@marmeaux.fr",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "10 rue Vaumarin",
+        "postalCode": "89420",
+        "addressLocality": "Marmeaux",
+        "addressCountry": "FR"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 47.58142, "longitude": 4.09733 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "12:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "14:00", "closes": "16:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "17:30", "closes": "18:30" }
+      ]
+    }
   </script>
 </head>
 <body class="accueil">
@@ -37,102 +62,69 @@
 <header class="entree">
   <nav aria-label="Menu principal">
     <a href="index.html" aria-current="page">Accueil</a>
-    <a href="mairie.html">Mairie</a>
     <a href="demarches.html">Démarches et urgences</a>
     <a href="ecole-sante.html">École et santé</a>
+    <a href="decouvrir.html">Découvrir Marmeaux</a>
     <a href="s-installer.html">S'installer</a>
   </nav>
   <h1>Marmeaux</h1>
   <p>Commune de l'Yonne, 78 habitants</p>
-  <p class="acces"><a href="mairie.html">Actualités et horaires de la mairie</a></p>
+  <p class="acces"><a href="#actualites">Actualités et horaires de la mairie</a></p>
   <img src="relief.svg" alt="Dessin au trait du relief autour de Marmeaux, le village marqué d'un point">
 </header>
 
 <main id="contenu">
   <section>
-  <div id="village" class="partie">
-    <div class="large">
-      <h2>Histoire et patrimoine</h2>
-      <div class="deux">
-        <div>
-          <p>Marmeaux s'étend sur 1 076 hectares, entre 230 et 339 mètres d'altitude. Près des deux tiers de la commune sont cultivés, le reste est surtout de la forêt.</p>
-          <p>À voir : l'église Saint-Michel, la petite chapelle et sa pierre tombale de 1652, le lavoir, la fontaine Garnier et le monument aux morts, signé du sculpteur Edme Marie Cadoux.</p>
-          <p><a href="https://fr.wikipedia.org/wiki/Marmeaux" target="_blank" rel="noopener">Marmeaux sur Wikipédia</a></p>
-          <p class="note">Le dessin en haut des pages est le relief réel de la commune et de ses environs, vu du sud. Les traits clairs sont à Marmeaux. Altitudes : IGN.</p>
+    <div class="large une">
+      <div id="actualites">
+        <h2>Actualités</h2>
+        <!-- PanneauPocket : 1940837621 est l'identifiant de Marmeaux. Rien à mettre à jour ici, les panneaux arrivent tout seuls. -->
+        <iframe class="panneau" title="Panneaux d'information de Marmeaux sur PanneauPocket"
+                src="https://app.panneaupocket.com/embeded/1940837621?mode=widget"></iframe>
+        <p class="apres"><a href="https://app.panneaupocket.com/ville/1940837621-marmeaux-89420" target="_blank" rel="noopener">Tout voir sur PanneauPocket</a></p>
+      </div>
+      <div id="mairie" class="mairie">
+        <div class="deux">
+          <div>
+            <h2>Contact</h2>
+            <dl class="paires">
+              <div>
+                <dt>Ouverture au public</dt>
+                <dd>Lundi, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h et 14&nbsp;h&nbsp;–&nbsp;16&nbsp;h</dd>
+                <dd>Jeudi, 17&nbsp;h&nbsp;30&nbsp;–&nbsp;18&nbsp;h&nbsp;30</dd>
+              </div>
+              <div>
+                <dt>Téléphone</dt>
+                <dd><a class="tel" href="tel:+33386321807">03 86 32 18 07</a></dd>
+              </div>
+              <div>
+                <dt>Courriel</dt>
+                <dd><a href="mailto:mairie@marmeaux.fr">mairie@marmeaux.fr</a></dd>
+              </div>
+              <div>
+                <dt>Adresse</dt>
+                <dd>10 rue Vaumarin, 89420 Marmeaux</dd>
+                <dd><a href="https://www.openstreetmap.org/?mlat=47.58142&amp;mlon=4.097333#map=17/47.58142/4.09733" target="_blank" rel="noopener">Voir sur une carte</a></dd>
+              </div>
+            </dl>
+          </div>
+          <div>
+            <h2 id="conseil">Conseil municipal</h2>
+            <ul class="elus">
+              <li><b>François Camburet</b>Maire</li>
+              <li><b>Katia Salguero</b>Première adjointe</li>
+              <li><b>Alex Bonnieux</b>Deuxième adjoint</li>
+              <li><b>Amandine Audras</b>Conseillère municipale</li>
+              <li><b>Nicolas Moussot</b>Conseiller municipal</li>
+              <li><b>Sandrine Petitpas</b>Conseillère municipale</li>
+              <li><b>Vanessa Salguero Rebollo</b>Conseillère municipale</li>
+            </ul>
+            <p class="apres">Conseil élu en 2026. Le maire siège aussi à la <a href="https://www.ccduserein.fr/" target="_blank" rel="noopener">communauté de communes du Serein</a> pour Marmeaux.</p>
+            <p class="apres">Les délibérations et les autres documents du conseil sont publiés sur <a href="https://app.panneaupocket.com/ville/1940837621-marmeaux-89420" target="_blank" rel="noopener">PanneauPocket</a>.</p>
+          </div>
         </div>
-        <dl class="dates">
-          <dt>747</dt><dd>Le village apparaît sous le nom de Marcomania, qui viendrait des Marcomans, un peuple germanique.</dd>
-          <dt>1270</dt><dd>Le chevalier Jean de Marmeaux vend ses biens au duc de Bourgogne.</dd>
-          <dt>1806</dt><dd>La nef de l'église est reconstruite. Les quatre piliers et les arcades du clocher sont plus anciens.</dd>
-          <dt>1840</dt><dd>François Garnier, entrepreneur du ciment de Vassy, fait bâtir une grande demeure dans le village où il avait enseigné à 16 ans. Il devient député de l'Yonne en 1846. Sa famille fera venir l'eau et aidera à construire la mairie.</dd>
-        </dl>
       </div>
     </div>
-  </div>
-
-  <div id="population" class="partie">
-    <div class="large">
-      <h2>Les habitants</h2>
-      <p class="intro">Marmeaux comptait 330 habitants au recensement de 1793, et encore 299 en 1866. Le village est descendu à 67 dans les années 1980. Il en compte 78 aujourd'hui.</p>
-      <svg id="courbe" class="courbe" role="img" aria-label="Courbe de la population de 1793 à 2025 : 330 habitants en 1793, 299 en 1866, 67 en 1982, 78 en 2025."></svg>
-      <div class="deux repartition">
-        <div>
-          <h3>Les âges</h3>
-          <p class="note">En 2023. Un point, un habitant.</p>
-          <ul class="signes gens">
-            <li><span>Moins de 15 ans</span><b>13</b></li>
-            <li><span>15 à 24 ans</span><b>7</b></li>
-            <li><span>25 à 39 ans</span><b>10</b></li>
-            <li><span>40 à 54 ans</span><b>22</b></li>
-            <li><span>55 à 64 ans</span><b>6</b></li>
-            <li><span>65 à 79 ans</span><b>20</b></li>
-            <li><span>80 ans et plus</span><b>5</b></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Les logements</h3>
-          <p class="note">De 1968 à 2023.</p>
-          <svg id="logements" class="courbe" role="img" aria-label="Courbes des logements de 1968 à 2023. Habités à l'année : de 33 à 39, avec un creux à 26 en 1990. Secondaires : de 19 à 28, avec un maximum de 35 en 1990. Vacants : de 11 à 7."></svg>
-        </div>
-      </div>
-      <p class="note">Sources : EHESS, base Cassini (1793 à 1962) et Insee (depuis 1968). Âges : recensement de 2023. Les chiffres de l'Insee sont arrondis, un total peut varier d'une unité.</p>
-    </div>
-  </div>
-
-  <div id="associations" class="partie">
-    <div class="large">
-      <h2>Les associations</h2>
-      <ul class="demarches par-deux">
-        <li><b>La Marcomanienne</b>Patrimoine rural, environnement et vie sociale du village.</li>
-        <li><b>FDGDON 89</b>Fédération départementale de lutte contre les organismes nuisibles.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div id="champs" class="partie">
-    <div class="large champs">
-      <div class="reglages">
-        <h2>Les champs</h2>
-        <fieldset class="annees">
-          <legend>Année affichée sur la carte</legend>
-          <div id="annees"></div>
-        </fieldset>
-        <p id="bio" class="bio"><b>41 %</b> <span>des surfaces agricoles de la commune étaient en bio en 2025.</span></p>
-      </div>
-      <div class="legende">
-        <h3 id="titre-cultures">Montrer sur la carte</h3>
-        <ul id="cultures" class="cultures" aria-labelledby="titre-cultures"></ul>
-        <p class="foret"><i></i>Forêt, non cultivée</p>
-        <p class="note">Choisissez une ou plusieurs cultures. Touchez un champ pour savoir ce qui y pousse.</p>
-      </div>
-      <div>
-        <svg id="carte" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Carte des champs de la commune, colorés selon la culture. La liste des cultures donne la surface de chacune."></svg>
-        <p id="champ" class="champ" aria-live="polite"></p>
-      </div>
-      <p class="note sources">Sources : IGN, registre parcellaire graphique et BD TOPO. Cultures déclarées par les agriculteurs au titre de la PAC. Parcelles bio ou en conversion : Agence Bio (2019 à 2024) et IGN (2025).</p>
-    </div>
-  </div>
-
   </section>
 </main>
 
@@ -143,7 +135,5 @@
     <a href="mentions-legales.html#accessibilite">Accessibilité : non conforme</a>
   </div>
 </footer>
-<script src="carte.js?v=953e3aab"></script>
-<script src="village.js?v=29dc252e"></script>
 </body>
 </html>
